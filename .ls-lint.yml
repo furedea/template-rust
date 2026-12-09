@@ -16,6 +16,7 @@ ignore:
   - .direnv
   - result
   - result-*
+  - "{mutants.out,mutants.out.old}"
   - "{.venv,.uv-cache,.ruff_cache,.pytest_cache,.ipynb_checkpoints,__pycache__,node_modules,target}"
   - "**/{.venv,.uv-cache,.ruff_cache,.pytest_cache,.ipynb_checkpoints,__pycache__,node_modules,target}"
   - docs/logs

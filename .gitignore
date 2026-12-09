@@ -12,3 +12,7 @@ logs/
 .idea/
 
 /target
+
+# cargo-mutants output
+/mutants.out/
+/mutants.out.old/

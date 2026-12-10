@@ -2,3 +2,8 @@
 # uv / pnpm templates. Cargo 1.100 stabilized this key; older Cargo ignores it.
 [registry]
 global-min-publish-age = "7 days"
+
+[alias]
+# Pure tests only: the unit tests in `src/`. `cargo test` runs these plus the stateful tests in `tests/`.
+# Add `--lib` here if the crate gains a library target; `--lib` fails while there is none.
+test-pure = "test --bins"

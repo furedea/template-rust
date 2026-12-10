@@ -4,3 +4,68 @@ cognitive-complexity-threshold = 15
 allow-unwrap-in-tests = true
 allow-expect-in-tests = true
 allow-indexing-slicing-in-tests = true
+
+# Pure contract: code that is not an I/O boundary touches no file, environment variable, process, or
+# network. Unit tests in `src/` are pure, so the same ban holds there. A module that owns I/O and the
+# integration tests in `tests/` (the stateful tests) opt out with a module-level
+# `#![expect(clippy::disallowed_methods, reason = "...")]` (and `disallowed_types` when needed).
+# clippy.toml is not inherited: a workspace member needs its own copy.
+disallowed-types = [
+  { path = "std::fs::File", reason = "the pure contract forbids files; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::fs::OpenOptions", reason = "the pure contract forbids files; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::fs::ReadDir", reason = "the pure contract forbids files; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::fs::DirEntry", reason = "the pure contract forbids files; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::fs::DirBuilder", reason = "the pure contract forbids files; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::fs::Metadata", reason = "the pure contract forbids files; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::fs::Permissions", reason = "the pure contract forbids files; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::fs::FileType", reason = "the pure contract forbids files; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::process::Child", reason = "the pure contract forbids processes; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::net::TcpListener", reason = "the pure contract forbids the network; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::net::TcpStream", reason = "the pure contract forbids the network; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::net::UdpSocket", reason = "the pure contract forbids the network; move the I/O into an I/O module or a test in tests/" },
+]
+disallowed-methods = [
+  { path = "std::fs::canonicalize", reason = "the pure contract forbids files; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::fs::copy", reason = "the pure contract forbids files; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::fs::create_dir", reason = "the pure contract forbids files; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::fs::create_dir_all", reason = "the pure contract forbids files; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::fs::exists", reason = "the pure contract forbids files; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::fs::hard_link", reason = "the pure contract forbids files; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::fs::metadata", reason = "the pure contract forbids files; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::fs::read", reason = "the pure contract forbids files; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::fs::read_dir", reason = "the pure contract forbids files; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::fs::read_link", reason = "the pure contract forbids files; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::fs::read_to_string", reason = "the pure contract forbids files; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::fs::remove_dir", reason = "the pure contract forbids files; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::fs::remove_dir_all", reason = "the pure contract forbids files; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::fs::remove_file", reason = "the pure contract forbids files; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::fs::rename", reason = "the pure contract forbids files; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::fs::set_permissions", reason = "the pure contract forbids files; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::fs::soft_link", reason = "the pure contract forbids files; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::fs::symlink_metadata", reason = "the pure contract forbids files; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::fs::write", reason = "the pure contract forbids files; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::env::args", reason = "the pure contract forbids the environment; read it in an I/O module and pass the value in" },
+  { path = "std::env::args_os", reason = "the pure contract forbids the environment; read it in an I/O module and pass the value in" },
+  { path = "std::env::current_dir", reason = "the pure contract forbids the environment; read it in an I/O module and pass the value in" },
+  { path = "std::env::current_exe", reason = "the pure contract forbids the environment; read it in an I/O module and pass the value in" },
+  { path = "std::env::home_dir", reason = "the pure contract forbids the environment; read it in an I/O module and pass the value in" },
+  { path = "std::env::remove_var", reason = "the pure contract forbids the environment; read it in an I/O module and pass the value in" },
+  { path = "std::env::set_current_dir", reason = "the pure contract forbids the environment; read it in an I/O module and pass the value in" },
+  { path = "std::env::set_var", reason = "the pure contract forbids the environment; read it in an I/O module and pass the value in" },
+  { path = "std::env::temp_dir", reason = "the pure contract forbids the environment; read it in an I/O module and pass the value in" },
+  { path = "std::env::var", reason = "the pure contract forbids the environment; read it in an I/O module and pass the value in" },
+  { path = "std::env::var_os", reason = "the pure contract forbids the environment; read it in an I/O module and pass the value in" },
+  { path = "std::env::vars", reason = "the pure contract forbids the environment; read it in an I/O module and pass the value in" },
+  { path = "std::env::vars_os", reason = "the pure contract forbids the environment; read it in an I/O module and pass the value in" },
+  { path = "std::process::Command::output", reason = "the pure contract forbids processes; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::process::Command::spawn", reason = "the pure contract forbids processes; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::process::Command::status", reason = "the pure contract forbids processes; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::os::unix::process::CommandExt::exec", reason = "the pure contract forbids processes; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::process::abort", reason = "the pure contract forbids processes; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::process::exit", reason = "the pure contract forbids processes; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::net::TcpListener::bind", reason = "the pure contract forbids the network; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::net::TcpStream::connect", reason = "the pure contract forbids the network; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::net::TcpStream::connect_timeout", reason = "the pure contract forbids the network; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::net::UdpSocket::bind", reason = "the pure contract forbids the network; move the I/O into an I/O module or a test in tests/" },
+  { path = "std::net::ToSocketAddrs::to_socket_addrs", reason = "the pure contract forbids the network; move the I/O into an I/O module or a test in tests/" },
+]

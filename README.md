@@ -3,8 +3,9 @@
 ## Testing
 
 - A test is pure unless it lives in `tests/`. Pure tests (unit tests in `src/`, including the `proptest`
-    property tests) touch no file, environment variable, process, or network; clippy rejects them
-    through `disallowed-methods` / `disallowed-types` in `clippy.toml`. Move such a test to `tests/`
+    property tests) call no file, environment, process, or network API directly; clippy rejects such
+    calls through `disallowed-methods` / `disallowed-types` in `clippy.toml`. It does not see I/O
+    inside a dependency: `proptest` itself reads `PROPTEST_*` variables and `proptest-regressions/`. Move such a test to `tests/`
     and opt out there with `#![expect(clippy::disallowed_methods, reason = "...")]`, or extract the
     logic into a pure function. A module that owns I/O opts out the same way.
 - `cargo test-pure` runs the pure tests only; pre-commit runs it. `cargo test` runs all tests, pure

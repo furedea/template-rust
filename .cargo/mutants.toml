@@ -2,3 +2,7 @@
 examine_globs = ["src/**/*.rs"]
 # `main` only wires output to stdout, which unit tests do not observe.
 exclude_re = ["replace main with \\(\\)"]
+# Skip debuginfo linking and run tests under cargo-nextest to keep PR diff runs fast.
+profile = "mutants"
+test_tool = "nextest"
+minimum_test_timeout = 60
